@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی رنگ‌آمیزی کلمات</title>
+    <style>
+        body {
+            font-family: "Tahoma", sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .word {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 15px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #fff;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <h1>بازی رنگ‌آمیزی کلمات</h1>
+    <div id="words-container"></div>
+
+    <script>
+        const words = ["بابا", "اسب", "داد", "توت", "سبد", "تاس", "تاب", "تب", "تب", "آتوسا"];
+        const colors = ["#ff6666", "#66ff66", "#6666ff", "#ffcc66", "#66ccff", "#cc66ff"];
+        
+        const container = document.getElementById("words-container");
+
+        words.forEach(word => {
+            const span = document.createElement("span");
+            span.className = "word";
+            span.textContent = word;
+            span.dataset.colorIndex = 0; // رنگ شروع
+            
+            span.addEventListener("click", () => {
+                let index = parseInt(span.dataset.colorIndex);
+                index = (index + 1) % colors.length;
+                span.style.backgroundColor = colors[index];
+                span.dataset.colorIndex = index;
+            });
+
+            container.appendChild(span);
+        });
+    </script>
+</body>
+</html>
